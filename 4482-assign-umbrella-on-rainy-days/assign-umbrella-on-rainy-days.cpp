@@ -6,17 +6,15 @@ public:
 
         int aliceCount=0;
         int bobCount = 0;
-        
+
         for(int i = 0; i< n-1; i++){
 
             int aliceFlag = 0;
             int bobFlag = 0;
-            int noneFlag = 0;
 
 
             if(rain[i]==1 && rain[i+1]==1) aliceFlag = 1;
             if(rain[i]==1) bobFlag = 1;
-            if(rain[i]== 0) noneFlag = 1;
 
 
             if(aliceFlag && bobFlag){
@@ -28,10 +26,6 @@ public:
                     ans.push_back("Bob");
                     bobCount++;
                 }
-            }
-            else if(aliceFlag){
-                ans.push_back("Alice");
-                aliceCount++;
             }
             else if(bobFlag){
                 ans.push_back("Bob");
