@@ -11,24 +11,18 @@
 class Solution {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        set<int>st;
+        if(head==nullptr) return head;
         ListNode* temp = head;
-        ListNode * newNode = new ListNode(-1);
-        ListNode * prev = newNode;
+        ListNode* prev = head;
         while(temp != nullptr){
-            int data = temp->val;
-            if(st.find(data) != st.end()){
-                temp = temp->next;
-
-            }
+            if(temp->val == prev->val) temp = temp -> next;
             else{
-                st.insert(data);
                 prev->next = temp;
                 prev = temp;
-                temp=temp->next;
+                temp = temp->next;
             }
         }
         prev->next = temp;
-        return newNode->next;
+        return head;
     }
 };
